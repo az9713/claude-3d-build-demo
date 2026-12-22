@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>AI wrist cuff: design decisions</title>
+<meta name="description" content="Every design decision behind an AI wrist cuff that Claude Opus 5.6 designed with Claude 3D Builds.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0f172a;color:#cbd5e1;font:17px/1.65 system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:48px 20px 80px}
+h1,h2,h3{color:#e2e8f0;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(2rem,5vw,3.2rem);margin:0 0 12px}
+h2{margin:64px 0 12px;font-size:1.7rem}
+h3{margin:28px 0 4px;font-size:1.1rem}
+p,li{max-width:70ch}
+a{color:#2dd4bf}
+.lead{font-size:1.2rem}
+.muted,figcaption{color:#94a3b8;font-size:.92rem}
+video,img{display:block;width:100%;height:auto;border-radius:12px;background:#1e293b}
+figure{margin:24px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.grid figure{margin:0}
+.warn{border:1px solid #fb923c;border-radius:12px;background:#1e293b;padding:4px 20px;margin:28px 0}
+.warn strong{color:#fb923c}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #334155;min-width:130px}
+th{color:#e2e8f0}
+nav a{margin-right:18px;display:inline-block}
+</style>
+</head>
+<body>
+<main>
+<h1>AI wrist cuff: design decisions</h1>
+<p class="lead">This cuff is an AI wearable with no screen. You press a copper key, you speak, and the cuff is meant to answer with a vibration, a light, and sound from your phone. Claude Opus 5.6 designed it with Claude 3D Builds from a short brief.</p>
+<nav><a href="https://claude.ai/artifact/NkZtNJGFaZ2WxW9BEna4WU">Open the live 3D design</a><a href="#video">Video</a><a href="#decisions">Decisions</a><a href="#checks">Checks</a><a href="#safety">Safety</a><a href="https://github.com/az9713/claude-3d-build-demo">Files on GitHub</a></nav>
+<figure><img src="media/hero.jpg" alt="Off-white C-shaped wrist cuff with an oval copper key and a curved amber light line" width="1600" height="1200"><figcaption>Computer picture of the final design. Nobody has printed or worn the cuff.</figcaption></figure>
+
+<div class="warn">
+<p><strong>This is an untested concept.</strong> It holds a lithium battery close to the skin. It has no firmware and no phone app, so it cannot answer you yet. Have someone who is qualified in lithium batteries check the design before anyone builds or wears it.</p>
+</div>
+
+<h2 id="video">Watch the design take shape</h2>
+<figure><video controls playsinline preload="metadata" poster="media/video-poster.jpg" src="media/ai-wrist-cuff-build.mp4"></video><figcaption>Screen recording of 3D Builds, 2 min 55 s, no sound. Private notifications are blurred. The recording shows the early sketch, not the final design.</figcaption></figure>
+
+<h2>The brief</h2>
+<p>The request was an AI wearable that is <em>not</em> a pendant and <em>not</em> a pair of glasses. A second message confirmed home 3D printing and a wrist 165&nbsp;mm around. Claude chose everything else, and this page records those choices.</p>
+
+<h2>The design in pictures</h2>
+<div class="grid">
+<figure><img src="media/exploded.jpg" alt="The cuff with its parts pulled apart" loading="lazy"><figcaption>Exploded view of the modeled parts. Wires, the diode and the resistors are not modeled.</figcaption></figure>
+<figure><img src="media/section.jpg" alt="The cuff cut open to show the electronics bay" loading="lazy"><figcaption>Section through the top, where the electronics sit.</figcaption></figure>
+<figure><img src="media/back.jpg" alt="The flat edge of the cuff with its USB-C port" loading="lazy"><figcaption>The flat edge, with the USB-C port for charging.</figcaption></figure>
+</div>
+
+<h2 id="decisions">Decisions and reasons</h2>
+<p>Sizes are in millimeters.</p><h3>What it is</h3><div class="scroll"><table><thead><tr><th scope="col">Decision</th><th scope="col">Reason</th><th scope="col">Rejected option</th></tr></thead><tbody><tr><td>Wear it on the wrist</td><td>The brief excludes pendants and glasses. The other hand can reach the key.</td><td>No other body position was modeled.</td></tr>
+<tr><td>No screen, and press to talk</td><td>The cuff reads as jewelry. It is intended to listen only while you press the key, but the firmware must do that.</td><td>Always listening: a privacy cost and more battery use.</td></tr>
+<tr><td>Open C shape</td><td>It goes on from the side of the wrist and needs no clasp or hinge.</td><td>A closed bangle must pass over the hand. A clasp adds parts.</td></tr>
+<tr><td>River-stone form, one copper key, one amber line</td><td>The cuff must not look like a watch.</td><td>A flat face or a bezel looks like a watch.</td></tr>
+<tr><td>No speaker</td><td>The cuff is thinner and simpler. Your phone or earbuds play the sound.</td><td>A speaker and its amplifier need more space and power.</td></tr>
+</tbody></table></div><h3>Shape and strength</h3><div class="scroll"><table><thead><tr><th scope="col">Decision</th><th scope="col">Reason</th><th scope="col">Rejected option</th></tr></thead><tbody><tr><td>Top 47.5 along the arm and 11 thick</td><td>The first shape was too weak beside the cover. Its safety factor was 1.93 against a target of 3.</td><td>Lowering the target.</td></tr>
+<tr><td>One flat edge, with the taper on the other edge</td><td>The shell prints on its flat side, so the plastic layers run around the wrist. That is the strong direction.</td><td>A taper on both edges leaves the tips above the print bed. Printing upright puts the layers across the hoop.</td></tr>
+<tr><td>6 mm corners on the cover near the thin rim</td><td>The rim broke first at that corner in the strength test.</td><td>3 mm corners.</td></tr>
+<tr><td>Sloped sides inside the shell</td><td>They hold up the screw posts during printing, so the shell needs no supports.</td><td>The earlier shape had a hidden 16 mm² ledge that needed support.</td></tr>
+<tr><td>PETG shell and cover, PLA key</td><td>PETG is tougher and bends more before it breaks. The key carries little load.</td><td>A PLA shell is more brittle.</td></tr>
+</tbody></table></div><h3>Electronics and battery</h3><div class="scroll"><table><thead><tr><th scope="col">Decision</th><th scope="col">Reason</th><th scope="col">Rejected option</th></tr></thead><tbody><tr><td>Seeed Studio XIAO nRF52840 Sense</td><td>One 21 × 17.8 board has Bluetooth, a microphone, a motion sensor and a battery charger.</td><td>The ESP32-S3 Sense is taller and adds a camera. Separate boards need more wiring.</td></tr>
+<tr><td>Battery beside the board</td><td>The top stays 11 thick.</td><td>Stacking them makes the top about 15 thick, by estimate.</td></tr>
+<tr><td>Battery space of 5.4 × 13.2 × 34</td><td>A protected 401230 battery can be larger than its nominal size. The space leaves 0.9 above and 0.2 at each side of the largest allowed battery.</td><td>The first space, 4.4 × 12.5 × 31.6. Its cover could press on a real battery.</td></tr>
+<tr><td>A battery with a plug already fitted, connected last</td><td>The builder never solders a live battery.</td><td>The first version had the builder cut and solder live battery leads.</td></tr>
+<tr><td>Two wire grooves in the cover</td><td>The gap under the board is 0.2, and the wires are 0.8 thick. The grooves are meant to keep the wires from being pressed.</td><td>Wires under a flat board, and a channel cut through the shell.</td></tr>
+</tbody></table></div><h3>Key, light and closure</h3><div class="scroll"><table><thead><tr><th scope="col">Decision</th><th scope="col">Reason</th><th scope="col">Rejected option</th></tr></thead><tbody><tr><td>Key held by a hidden rim, with 0.2 of travel</td><td>The key cannot fall out in the model, and a slightly thick print should not hold the switch down.</td><td>0.1 of clearance.</td></tr>
+<tr><td>Amber strip lit at one end by one LED</td><td>It is one part with little wiring.</td><td>A row of LEDs.</td></tr>
+<tr><td>Light window of 1.4 × 2.7 with a sloped ceiling</td><td>It raised the thinnest shell wall from 0.664 to 1.038.</td><td>A window 2.6 wide left a wall with no thickness.</td></tr>
+<tr><td>Cover on the skin side, with two M2 × 5 screws</td><td>No seam shows on the outside, and the battery can be replaced.</td><td>A top cover shows a seam. Glue makes the battery permanent.</td></tr>
+<tr><td>USB-C slot open toward the cover</td><td>The board drops straight in, and a tab on the cover closes the slot.</td><td>A closed hole makes the builder tilt the board into place.</td></tr>
+</tbody></table></div>
+
+<h2 id="checks">What the computer checks found</h2>
+<p>All results come from computer models of the final version. No physical part has been tested. The safety factor of 3 was chosen for a printed part that people pull open by hand.</p><div class="scroll"><table><thead><tr><th scope="col">Check</th><th scope="col">Target</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Strength when each tip is pulled outward with 15 N (about 1.5 kg)</td><td>Safety factor of 3 or more</td><td>3.18, estimated pass. The tips move 1.91 mm at most.</td></tr>
+<tr><td>Thinnest shell wall</td><td>1.0 mm or more</td><td>1.038 mm, pass</td></tr>
+<tr><td>Thinnest cover wall</td><td>0.8 mm or more</td><td>0.8 mm, pass with no margin</td></tr>
+<tr><td>Thinnest key wall</td><td>0.8 mm or more</td><td>1.0 mm, pass</td></tr>
+<tr><td>Print supports</td><td>None</td><td>None needed</td></tr>
+<tr><td>Parts that overlap, at rest and while the key moves</td><td>None</td><td>None found</td></tr>
+<tr><td>Largest allowed battery against the parts around it</td><td>No contact</td><td>0.2 mm to the shell, 0.6 mm to the transistor</td></tr>
+<tr><td>Battery wires with the cover closed</td><td>No overlap</td><td>None on the drawn paths. The smallest spare gap is 0.02 mm.</td></tr>
+</tbody></table></div><p>The strength test leaves out repeated bending, heat, drops and screws. By scaling its result, the shell would break at about 48 N on each tip, and two hands can pull that hard.</p>
+
+<h2 id="safety">Safety review</h2>
+<p>A separate safety review of the earlier version found three battery faults. Each one could cause a burn or a fire. The design changed for all three:</p>
+<ol><li><strong>The battery space was too small.</strong> The closed cover could crush the battery. The space is now larger, and the build steps state the largest allowed battery: 4.5 × 12.8 × 32.5 mm.</li>
+<li><strong>The board could pinch the battery wires.</strong> The cover now has grooves for them.</li>
+<li><strong>The builder soldered a live lithium battery.</strong> The battery now has a plug and connects last, after a check of plus and minus.</li></ol>
+<p>These changes are meant to lower the risk. They do not prove that the cuff is safe. These risks remain:</p>
+<ul><li>The cuff is not waterproof. Sweat or water can reach the electronics and the battery.</li><li>Nothing measures the temperature of the battery.</li><li>Charge it off the wrist, on a hard surface, while someone is nearby.</li><li>Never use a swollen or damaged battery.</li><li>The small parts are not for children.</li></ul>
+
+<h2>Guesses and open questions</h2>
+<ul><li><strong>Fit:</strong> the inside is 60 × 47 mm and the opening is 36.9 mm. No printed cuff has been tried on a wrist 165 mm around.</li>
+<li><strong>Load:</strong> 15 N on each tip is an estimate of the force that opens the cuff.</li>
+<li><strong>Circuit:</strong> nobody has built or tested it. The diode and the two resistors are not modeled, so their space was not checked.</li>
+<li><strong>Software:</strong> the cuff needs firmware and a phone app, and neither exists.</li>
+<li><strong>Battery life, sound, light and comfort:</strong> unknown.</li></ul>
+
+<p class="muted">Designed by Claude Opus 5.6 in Claude Code, with the 3D Builds artifact, on 22 December 2026.</p>
+</main>
+</body>
+</html>
