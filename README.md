@@ -2,7 +2,7 @@
 
 [Claude 3D Builds](https://claude.com/resources/articles/claude-3d-builds) is a new type of Claude artifact for the design of physical objects. You describe an object, and Claude makes a 3D model that you can change, test and export.
 
-This repo shows one complete design. **Claude Opus 5.6 designed the cuff in Claude Code.** The brief was one sentence: *"build me an AI wearable that is NOT a pendant, NOT a pair of eye glasses."*
+This repo shows one complete design. **Claude Opus 5.6 designed the cuff in Claude Code.** The brief was: *"build me an AI wearable that is NOT a pendant, NOT a pair of eye glasses."* A second message confirmed 3D printing and a wrist 165 mm around.
 
 ## Watch the design take shape
 
