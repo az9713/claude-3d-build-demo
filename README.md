@@ -2,7 +2,7 @@
 
 [Claude 3D Builds](https://claude.com/resources/articles/claude-3d-builds) is a new type of Claude artifact for the design of physical objects. You describe an object, and Claude makes a 3D model that you can change, test and export.
 
-This page shows one complete design, an AI wrist cuff. A second one, a [poinsettia stand](#also-here-a-poinsettia-stand), is at the end. **Claude Opus 5.6 designed the cuff in Claude Code.** The brief was: *"build me an AI wearable that is NOT a pendant, NOT a pair of eye glasses."* A second message confirmed 3D printing and a wrist 165 mm around.
+This repo shows one complete design. **Claude Opus 5.6 designed the cuff in Claude Code.** The brief was: *"build me an AI wearable that is NOT a pendant, NOT a pair of eye glasses."* A second message confirmed 3D printing and a wrist 165 mm around.
 
 ## Watch the design take shape
 
@@ -49,11 +49,3 @@ GitHub shows each STL file in 3D. Click a name to turn the model.
 - **Battery:** a safety review found three faults that could cause a burn or a fire. The final design has a larger battery space, grooves for the wires, and a battery that plugs in last. These changes are meant to lower the risk. They do not prove that the cuff is safe.
 
 The [design decisions page](https://az9713.github.io/claude-3d-build-demo/#checks) has all the numbers.
-
-## Also here: a poinsettia stand
-
-[![The stand by day, with the grow light on, and closed for the long night](poinsettia-stand/visuals/try-it/day-light-night.gif)](poinsettia-stand/README.md)
-
-A two-plant birch stand, 48 in wide, that is meant to keep poinsettias healthy after the holidays and bring them back into color the next year. It has drip pans that slide out, a grow light that moves with the plants, and a blackout shade for long nights.
-
-It is also an untested concept. **[See the pictures, build steps, strength tests and files](poinsettia-stand/README.md).**
