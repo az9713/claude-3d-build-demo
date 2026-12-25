@@ -1,0 +1,25 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-25T07:10:00Z"
+ },
+ "title": "Poinsettia Year-Round Stand",
+ "units": "imperial",
+ "couldInjure": true,
+ "risks": [],
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "Water, light and darken both plants"
+  },
+  {
+   "title": "Build it",
+   "about": "Cut list, shopping and assembly"
+  },
+  {
+   "title": "Simulate light",
+   "about": "How evenly do both plants get lit?"
+  }
+ ]
+}

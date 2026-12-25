@@ -1,0 +1,12 @@
+partdown 3
+part "Shade fabric" {
+  material "Polyester blackout fabric" (density: 1300 kg/m3)
+  color "#34383d"
+  bought
+  designation ""
+  // rough: the fabric is one sheet. Short overlapping strips let it be shown rolling down.
+  sketch strip_plan on xy { strip = rect(45.2 inch, 0.014 inch) }
+  strip = extrude(strip_plan, 3.7 inch)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame up_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

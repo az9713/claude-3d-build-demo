@@ -1,0 +1,16 @@
+partdown 3
+part "Shade end block" {
+  material "Pine" (density: 480 kg/m3, modulus: 8 GPa, yield: 30 MPa, ultimate: 45 MPa)
+  color "#e3c795"
+  made by saw then drill then grind
+  or made by cnc_router
+  let x_len = 0.75 inch
+  param y_len = 2.5 inch in 1.5..3.5 inch "Length"
+  let z_len = 3.5 inch
+
+  // The shade brackets screw to this.
+  sketch plan on xy { outline = rect(x_len, y_len) }
+  board = extrude(plan, z_len, both: true)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

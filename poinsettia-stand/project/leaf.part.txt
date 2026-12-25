@@ -1,0 +1,13 @@
+partdown 3
+part "Green leaf" {
+  material "Plant leaf" (density: 700 kg/m3)
+  color "#456b38"
+  bought
+  designation ""
+  param long = 4.4 inch in 1..7 inch "Length"
+  param wide = 2.4 inch in 0.5..4 inch "Width"
+  param droop = 1.5 inch in -1..3 inch "Droop"
+  // rough: one shape stands for every leaf.
+  blade = skin([[[0.00 * long, -0.0700 * wide, 0.0168 * wide - 0.0000 * droop], [0.00 * long, 0.0000 * wide, 0.0000 * wide - 0.0000 * droop], [0.00 * long, 0.0700 * wide, 0.0168 * wide - 0.0000 * droop]], [[0.14 * long, -0.1700 * wide, 0.0408 * wide - 0.0196 * droop], [0.14 * long, 0.0000 * wide, 0.0000 * wide - 0.0196 * droop], [0.14 * long, 0.1700 * wide, 0.0408 * wide - 0.0196 * droop]], [[0.30 * long, -0.3900 * wide, 0.0936 * wide - 0.0900 * droop], [0.30 * long, 0.0000 * wide, 0.0000 * wide - 0.0900 * droop], [0.30 * long, 0.3900 * wide, 0.0936 * wide - 0.0900 * droop]], [[0.46 * long, -0.5000 * wide, 0.1200 * wide - 0.2116 * droop], [0.46 * long, 0.0000 * wide, 0.0000 * wide - 0.2116 * droop], [0.46 * long, 0.5000 * wide, 0.1200 * wide - 0.2116 * droop]], [[0.62 * long, -0.4400 * wide, 0.1056 * wide - 0.3844 * droop], [0.62 * long, 0.0000 * wide, 0.0000 * wide - 0.3844 * droop], [0.62 * long, 0.4400 * wide, 0.1056 * wide - 0.3844 * droop]], [[0.80 * long, -0.2600 * wide, 0.0624 * wide - 0.6400 * droop], [0.80 * long, 0.0000 * wide, 0.0000 * wide - 0.6400 * droop], [0.80 * long, 0.2600 * wide, 0.0624 * wide - 0.6400 * droop]], [[1.00 * long, -0.0500 * wide, 0.0120 * wide - 1.0000 * droop], [1.00 * long, 0.0000 * wide, 0.0000 * wide - 1.0000 * droop], [1.00 * long, 0.0500 * wide, 0.0120 * wide - 1.0000 * droop]]], thick: 0.03 inch)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "Valance" {
+  material "Pine" (density: 480 kg/m3, modulus: 8 GPa, yield: 30 MPa, ultimate: 45 MPa)
+  color "#e3c795"
+  made by saw then drill then grind
+  or made by cnc_router
+  param x_len = 48 inch in 28.8..67.2 inch "Length"
+  let y_len = 0.75 inch
+  let z_len = 3.5 inch
+
+  // Hides the rolled shade and stops light over its top.
+  sketch plan on xy { outline = rect(x_len, y_len) }
+  board = extrude(plan, z_len, both: true)
+  eased = fillet(edges(board.front, board.bottom), 0.12 inch)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

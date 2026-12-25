@@ -1,0 +1,16 @@
+partdown 3
+part "Left poinsettia stems" {
+  material "Plant stem" (density: 800 kg/m3)
+  color "#7c9a52"
+  bought
+  designation ""
+  // rough: woody stems from the crown to each flower head.
+  sketch crown_plan on xy(3.4 inch) { crown = circle(d: 1.4 inch) }
+  crown = extrude(crown_plan, 1.6 inch)
+  stem_1 = tube(along: spline([[0.01 inch, 0.01 inch, 3.5 inch], [0.01 inch, 0.01 inch, 6.5 inch], [0, 0, 16.1 inch], [0, 0, 19.3 inch]]), d: 0.32 inch)
+  stem_2 = tube(along: spline([[0.3955 inch, 0.3347 inch, 3.5 inch], [0.9737 inch, 0.8217 inch, 6.5 inch], [2.5699 inch, 2.1646 inch, 13.8 inch], [3.2123 inch, 2.7057 inch, 17.0 inch]]), d: 0.32 inch)
+  stem_3 = tube(along: spline([[-0.3147 inch, 0.3955 inch, 3.5 inch], [-0.8017 inch, 0.9737 inch, 6.5 inch], [-2.1646 inch, 2.5699 inch, 14.6 inch], [-2.7057 inch, 3.2123 inch, 17.8 inch]]), d: 0.32 inch)
+  stem_4 = tube(along: spline([[-0.3755 inch, -0.3147 inch, 3.5 inch], [-0.9537 inch, -0.8017 inch, 6.5 inch], [-2.5699 inch, -2.1646 inch, 13.8 inch], [-3.2123 inch, -2.7057 inch, 17.0 inch]]), d: 0.32 inch)
+  stem_5 = tube(along: spline([[0.3347 inch, -0.3755 inch, 3.5 inch], [0.8217 inch, -0.9537 inch, 6.5 inch], [2.1646 inch, -2.5699 inch, 14.6 inch], [2.7057 inch, -3.2123 inch, 17.8 inch]]), d: 0.32 inch)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

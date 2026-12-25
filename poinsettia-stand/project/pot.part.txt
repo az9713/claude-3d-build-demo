@@ -1,0 +1,16 @@
+partdown 3
+part "Nursery pot" {
+  material "Polypropylene" (density: 900 kg/m3)
+  color "#2f3133"
+  bought
+  designation ""
+  // rough: the 6.5 inch pot in the photo, sizes by eye.
+  sketch base on xy { outline = circle(d: 4.9 inch) }
+  sketch mouth on xy(6 inch) { outline = circle(d: 6.4 inch) }
+  pot = loft([base, mouth])
+  hollow = shell(open: pot.top, wall: 0.06 inch)
+  drains = hole(pot.bottom, at: ring(center: [0, 0], d: 3.6 inch, count: 6), d: 0.45 inch)
+  sketch rim_plan on xy(5.5 inch) { rim = circle(d: 6.6 inch) - circle(d: 6.24 inch) }
+  rim = extrude(rim_plan, 0.5 inch)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,17 @@
+partdown 3
+part "Timer power strip" {
+  material "ABS electronics" (density: 900 kg/m3)
+  color "#eceae4"
+  bought
+  designation "Timer power strip, 24 hour, grounded, UL or ETL listed"
+  // On top at the back: above any spill.
+  sketch box_plan on xy { box = rect(11 inch, 2.6 inch, corner: 0.35 inch) }
+  box = extrude(box_plan, 1.5 inch)
+  soft = fillet(edges(box.top, box.sides), 0.2 inch)
+  sketch screen_plan on box.top { screen = rect(2 inch, 1.3 inch, center: [-3.9 inch, 0.2 inch], corner: 0.1 inch) }
+  screen = cut(screen_plan, depth: 0.04 inch)
+  color screen.floor "#9db8a4"
+  sketch slot_plan on box.top { slots = repeat(rect(0.09 inch, 0.35 inch, center: [-1.65 inch, 0.2 inch]) + rect(0.09 inch, 0.3 inch, center: [-1.15 inch, 0.2 inch]) + circle(d: 0.2 inch, center: [-1.4 inch, -0.35 inch]), at: row(from: [0, 0], to: [5.4 inch, 0], count: 4)) }
+  slots = cut(slot_plan, depth: 0.3 inch)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Bamboo stake" {
+  material "Bamboo" (density: 600 kg/m3)
+  color "#c9b36b"
+  bought
+  designation "Bamboo stake, 3/16 x 12 in, with soft plant tie"
+  sketch rod_plan on xy { rod = circle(d: 0.19 inch) }
+  rod = extrude(rod_plan, 12 inch)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

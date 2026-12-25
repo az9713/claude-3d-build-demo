@@ -1,0 +1,12 @@
+partdown 3
+part "Dowel peg" {
+  material "Beech" (density: 700 kg/m3)
+  color "#a8693d"
+  bought
+  designation "Hardwood dowel, 1/2 in x 4-3/4 in"
+  // Through both uprights, under the end of the light bar.
+  sketch rod_plan on xz(-3.95 inch) { rod = circle(d: 0.5 inch) }
+  rod = extrude(rod_plan, 4.75 inch)
+  soft = chamfer(edges(rod.start, rod.sides) + edges(rod.end, rod.sides), 0.05 inch)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

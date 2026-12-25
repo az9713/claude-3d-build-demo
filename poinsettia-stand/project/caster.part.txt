@@ -1,0 +1,27 @@
+partdown 3
+part "Locking caster" {
+  material "Steel and rubber" (density: 3000 kg/m3)
+  color "#b8bcc0"
+  bought
+  designation "2 in swivel plate caster with brake, about 3 in tall, 75 lb or more each"
+  // rough: a typical 2 inch caster. Total height differs a little by brand.
+  sketch plate_plan on xy { plate = rect(2.4 inch, 2.4 inch, corner: 0.2 inch) }
+  plate = extrude(plate_plan, 0.1 inch, down: true)
+  sketch swivel_plan on xy(-0.1 inch) { swivel = circle(d: 1.6 inch) }
+  swivel = extrude(swivel_plan, 0.35 inch, down: true)
+  sketch fork_plan on yz { fork = polygon([[-0.75 inch, -0.4 inch], [0.75 inch, -0.4 inch], [0.95 inch, -2.1 inch], [0.45 inch, -2.35 inch], [-0.3 inch, -1.2 inch]], corner: 0.12 inch) }
+  fork = extrude(fork_plan, 1.3 inch, both: true)
+  sketch gap_plan on yz { gap = rect(3 inch, 2.6 inch, center: [0.5 inch, -1.85 inch]) }
+  gap = cut(gap_plan, depth: 1.1 inch, both: true)
+  sketch wheel_plan on yz { wheel = circle(d: 2 inch, center: [0.6 inch, -2 inch]) }
+  wheel = extrude(wheel_plan, 0.9 inch, both: true)
+  tread = fillet(edges(wheel.sides, wheel.start + wheel.end), 0.15 inch)
+  sketch axle_plan on yz { axle = circle(d: 0.35 inch, center: [0.6 inch, -2 inch]) }
+  axle = extrude(axle_plan, 1.4 inch, both: true)
+  sketch pedal_plan on yz { pedal = polygon([[0.9 inch, -0.75 inch], [1.9 inch, -1 inch], [1.9 inch, -1.12 inch], [0.7 inch, -0.95 inch]]) }
+  pedal = extrude(pedal_plan, 1.2 inch, both: true)
+  bolts = hole(plate.bottom, at: grid(center: [0, 0], count: [2, 2], step: [1.9 inch, 1.9 inch]), d: 0.2 inch)
+  color wheel.sides "#4a4d50"
+  color pedal "#c23b34"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

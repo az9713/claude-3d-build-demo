@@ -1,0 +1,17 @@
+partdown 3
+part "Riser runner" {
+  material "Cedar" (density: 380 kg/m3, modulus: 6 GPa, yield: 22 MPa, ultimate: 35 MPa)
+  color "#b9794c"
+  made by saw then drill then grind
+  or made by cnc_router
+  let x_len = 1.5 inch
+  param y_len = 14 inch in 8.4..19.6 inch "Length"
+  let z_len = 1.5 inch
+
+  // Stands beside the pan, so the wood stays out of the water.
+  sketch plan on xy { outline = rect(x_len, y_len) }
+  board = extrude(plan, z_len, both: true)
+  eased = fillet(edges(board.top, board.sides), 0.06 inch)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

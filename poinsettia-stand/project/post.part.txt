@@ -1,0 +1,17 @@
+partdown 3
+part "Corner post" {
+  material "Pine" (density: 480 kg/m3, modulus: 8 GPa, yield: 30 MPa, ultimate: 45 MPa)
+  color "#e3c795"
+  made by saw then drill then grind
+  or made by cnc_router
+  let x_len = 1.5 inch
+  let y_len = 1.5 inch
+  param z_len = 41.5 inch in 24.9..58.1 inch "Height"
+
+  // Eight identical 2x2 uprights in all: four corners, four for the light.
+  sketch plan on xy { outline = rect(x_len, y_len) }
+  board = extrude(plan, z_len, both: true)
+  eased = fillet(edges(board, vertical), 0.08 inch)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

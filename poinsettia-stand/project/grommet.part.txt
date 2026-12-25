@@ -1,0 +1,12 @@
+partdown 3
+part "Cord grommet" {
+  material "Rubber" (density: 1200 kg/m3)
+  color "#4a4d50"
+  bought
+  designation "Brush cable grommet for a 1-1/2 in hole"
+  sketch ring_plan on xy { ring = circle(d: 2 inch) - circle(d: 0.5 inch) }
+  ring = extrude(ring_plan, 0.12 inch)
+  sketch neck_plan on xy { neck = circle(d: 1.46 inch) - circle(d: 0.5 inch) }
+  neck = extrude(neck_plan, 0.7 inch, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

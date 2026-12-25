@@ -1,0 +1,21 @@
+partdown 3
+part "Base deck" {
+  material "Birch plywood" (density: 680 kg/m3, modulus: 8 GPa, yield: 30 MPa, ultimate: 45 MPa)
+  color "#dcbf91"
+  made by cnc_router
+  or made by saw then drill then grind
+  param x_len = 48 inch in 28.8..67.2 inch "Length"
+  let y_len = 24 inch
+  let z_len = 0.75 inch
+
+  // Half-sheet width, so the store makes one straight cut.
+  sketch plan on xy { outline = rect(x_len, y_len) }
+  board = extrude(plan, z_len, both: true)
+  // One screw up into the foot of each upright.
+  screws = hole(board.bottom, at: [[-23.3 inch, 8 inch], [23.3 inch, 8 inch], [-23.3 inch, -11 inch], [23.3 inch, -11 inch], [-20.75 inch, -0.3125 inch], [20.75 inch, -0.3125 inch], [-20.75 inch, -2.6875 inch], [20.75 inch, -2.6875 inch]], d: 0.18 inch, countersink_d: 0.34 inch)
+  // Sanded edges, for hands and paint.
+  eased = fillet(edges(board.top, board.sides), 0.1 inch)
+  frame screw_seats = axis(screws, at: board.bottom)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
